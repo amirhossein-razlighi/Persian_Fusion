@@ -1,0 +1,33 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Large or generated artefacts: never commit
+outputs/
+checkpoints/
+fonts/*
+!fonts/.gitkeep
+*.safetensors
+*.ckpt
+*.pt
+*.bin
+*.gguf
+wandb/
+logs/
+
+# OS
+.DS_Store
+
+# Local configuration, credentials and generated datasets
+.env
+.env.*
+*.pem
+*.key
+.netrc
+/cache/
+/ckpt/
+/release/
+/data/*/

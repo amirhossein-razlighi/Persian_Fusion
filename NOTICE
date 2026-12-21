@@ -1,0 +1,10 @@
+Persian Fusion model weights
+
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 Hangzhou Tongyi Laboratory Technology Co., Ltd. All Rights Reserved.
+
+Built with Qwen. The Persian Fusion checkpoints are LoRA adapters fine-tuned from Qwen-Image-2.1
+(https://huggingface.co/Qwen/Qwen-Image-2.1); they are modifications of the Qwen Materials and are distributed for
+non-commercial purposes only under the same agreement.
+
+Checkpoint B and the calligraphy reader were also trained on real manuscript lines, part of them under
+non-commercial terms; see https://huggingface.co/datasets/AmirHossein-razlighi/persian-fusion-data for credits.

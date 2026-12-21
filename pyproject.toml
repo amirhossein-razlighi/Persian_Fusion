@@ -1,0 +1,69 @@
+[project]
+name = "persian-fusion"
+version = "0.1.0"
+description = "Persian text and calligraphy image generation: Qwen-Image-2.1 LoRAs, prompts, reader-ranked sampling"
+readme = "README.md"
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "amirhossein-razlighi", email = "arazlighi@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fonttools>=4.69.1",
+    "freetype-py>=2.5",
+    "numpy>=2.0",
+    "pillow>=11.0",
+    "uharfbuzz>=0.45",
+]
+
+[project.scripts]
+persian-fusion = "persian_fusion.cli:main"
+
+[project.optional-dependencies]
+# Inference with the released checkpoints (NVIDIA GPU, ~40 GB for bf16 Qwen-Image-2.1; use --offload below that).
+infer = [
+    "torch>=2.5",
+    "diffusers>=0.43",
+    "transformers>=4.57",
+    "accelerate>=1.0",
+    "peft>=0.17",
+    "safetensors",
+    "sentencepiece",
+    "huggingface_hub>=0.30",
+]
+# Local web UI on top of `infer`.
+app = [
+    "persian-fusion[infer]",
+    "gradio>=5.0",
+]
+# Apple silicon inference with the MLX ports (pinned to a GitHub commit: PyPI lags main).
+mac = [
+    "mlx-diffuser @ git+https://github.com/amirhossein-razlighi/mlx_diffuser@a26b42aee4e31999dbb4429226b66d896d49e1d8 ; sys_platform == 'darwin'",
+]
+# NVIDIA GPU training / inference / VLM OCR.
+cuda = [
+    "torch>=2.5",
+    "diffusers>=0.35",
+    "transformers>=4.50",
+    "accelerate>=1.0",
+    "peft>=0.15",
+    "sentencepiece",
+    "protobuf",
+    "safetensors",
+    "torchvision>=0.29.2",
+    "bitsandbytes>=0.45",  # AdamW8bit for LoRA training (scripts/train_lora_qwenimage21.py)
+    "pyarrow>=15",  # reading Parquet datasets (stage 0 vocabulary from Garshasp)
+]
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
